@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Hallu Dodamani">
+    <meta name="description"
+        content="Product Vision - Transform your ideas into build-ready product specifications. Generate user stories, API designs, database schemas, and LLM prompts for free. Created by Hallu Dodamani.">
+    <meta name="keywords"
+        content="product specification, idea generator, API design, user stories, Hallu Dodamani, product vision">
+    <title>Product Vision – Turn Ideas Into Reality | By Hallu Dodamani</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        :root {
+            --coral: #FF6B6B;
+            --coral-light: #FFE5E5;
+            --teal: #4ECDC4;
+            --teal-light: #E0F7F5;
+            --purple: #9B5DE5;
+            --purple-light: #F3E8FF;
+            --yellow: #FFD93D;
+            --yellow-light: #FFF9E0;
+            --blue: #6C9BCF;
+            --blue-light: #E8F1FA;
+        }
+
+        body {
+            background: linear-gradient(180deg, #FEFEFE 0%, #F8F9FF 50%, #FFF5F5 100%);
+            min-height: 100vh;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #FF6B6B 0%, #9B5DE5 50%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cards */
+        .card-soft {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-soft:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+            transform: translateY(-4px);
+        }
+
+        .card-flat {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+            color: white;
+            font-weight: 700;
+            border-radius: 16px;
+            padding: 16px 32px;
+            box-shadow: 0 8px 24px rgba(255, 107, 107, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(255, 107, 107, 0.45);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4ECDC4 0%, #6EE7E0 100%);
+            color: white;
+            font-weight: 700;
+            border-radius: 16px;
+            padding: 16px 32px;
+            box-shadow: 0 8px 24px rgba(78, 205, 196, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(78, 205, 196, 0.45);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #9B5DE5 0%, #B57BED 100%);
+            color: white;
+            font-weight: 700;
+            border-radius: 16px;
+            padding: 16px 32px;
+            box-shadow: 0 8px 24px rgba(155, 93, 229, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(155, 93, 229, 0.45);
+        }
+
+        /* Floating Shapes */
+        .float-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+
+            66% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-slideUp {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        .animate-slideIn {
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Selection Cards */
+        .select-card {
+            background: #FAFAFA;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-card:hover {
+            background: white;
+            border-color: #E0E0E0;
+            transform: translateY(-2px);
+        }
+
+        .select-card.active {
+            background: linear-gradient(135deg, #FFF5F5 0%, #F3E8FF 100%);
+            border-color: #FF6B6B;
+            box-shadow: 0 4px 16px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Color Cards */
+        .color-card {
+            border: 3px solid transparent;
+            border-radius: 12px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-card:hover {
+            transform: scale(1.05);
+        }
+
+        .color-card.active {
+            border-color: #333;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Progress */
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.8s ease;
+            stroke-linecap: round;
+        }
+
+        /* Tabs */
+        .tab-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5F5F5;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #FF6B6B, #9B5DE5);
+            border-radius: 4px;
+        }
+
+        /* Input Focus */
+        textarea:focus,
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #FF6B6B !important;
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-coral {
+            background: var(--coral-light);
+            color: var(--coral);
+        }
+
+        .badge-teal {
+            background: var(--teal-light);
+            color: #2A9D8F;
+        }
+
+        .badge-purple {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+
+        .badge-yellow {
+            background: var(--yellow-light);
+            color: #B8860B;
+        }
+
+        /* Collapsible */
+        .collapsible {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .collapsible.open {
+            max-height: 2000px;
+        }
+
+        /* Feature Icon */
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        /* Step Number */
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: white;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: white;
+            border-radius: 16px;
+            padding: 16px 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ========================================
+           MOBILE-FIRST RESPONSIVE STYLES
+           ======================================== */
+
+        /* BASE MOBILE STYLES (Default - Mobile First) */
+
+        /* Buttons - Smaller on mobile by default */
+        .btn-primary,
+        .btn-secondary,
+        .btn-purple {
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 12px;
+        }
+
+        /* Cards - Compact on mobile */
+        .card-soft {
+            border-radius: 16px;
+            padding: 1rem;
+        }
+
+        .card-flat {
+            border-radius: 14px;
+        }
+
+        /* Feature Icons - Smaller default */
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            font-size: 20px;
+            border-radius: 12px;
+        }
+
+        /* Step Numbers - Compact */
+        .step-number {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+            border-radius: 10px;
+        }
+
+        /* Section padding - Compact mobile */
+        section {
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        /* Hero section - No forced height on mobile */
+        section.min-h-screen {
+            min-height: auto;
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+        }
+
+        /* Progress rings - Smaller default */
+        .progress-ring {
+            width: 56px !important;
+            height: 56px !important;
+        }
+
+        /* Tab buttons - Compact */
+        .tab-btn {
+            padding: 8px 14px;
+            font-size: 12px;
+            border-radius: 10px;
+        }
+
+        /* Toast - Full width on mobile */
+        .toast {
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+        }
+
+        /* Generator form spacing */
+        #generator .space-y-6 {
+            gap: 1rem;
+        }
+
+        /* Empty/Loading states - Compact */
+        #emptyState,
+        #loadingState {
+            padding: 1.5rem;
+        }
+
+        #emptyState .w-24,
+        #loadingState .w-24 {
+            width: 64px;
+            height: 64px;
+        }
+
+        #emptyState h3,
+        #loadingState h3 {
+            font-size: 1.125rem;
+        }
+
+        /* Extra Small Devices (phones, less than 480px) */
+        @media (max-width: 479px) {
+
+            /* Hero headline */
+            h1 {
+                font-size: 1.75rem !important;
+                line-height: 1.2 !important;
+            }
+
+            h2 {
+                font-size: 1.5rem !important;
+            }
+
+            h3 {
+                font-size: 1rem !important;
+            }
+
+            .gradient-text {
+                font-size: inherit;
+            }
+
+            /* Navigation - Ultra compact */
+            nav .px-4 {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+
+            /* Buttons - Even smaller */
+            .btn-primary,
+            .btn-secondary,
+            .btn-purple {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            /* Cards - Minimal padding */
+            .card-soft {
+                padding: 0.875rem;
+            }
+
+            /* Section padding reduced */
+            section {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+
+            /* Feature cards in generator */
+            .card-soft .p-6 {
+                padding: 1rem;
+            }
+
+            .card-soft .p-4 {
+                padding: 0.75rem;
+            }
+
+            /* Stats boxes smaller */
+            .card-flat.p-5 {
+                padding: 0.75rem;
+            }
+
+            .card-flat .text-3xl {
+                font-size: 1.5rem;
+            }
+
+            /* Feature icons tiny */
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            /* Step numbers tiny */
+            .step-number {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            /* Progress rings tiny */
+            .progress-ring {
+                width: 50px !important;
+                height: 50px !important;
+            }
+
+            /* Timeline/Cost boxes */
+            .grid.grid-cols-2.gap-4 {
+                gap: 0.5rem;
+            }
+
+            /* Actions - smaller icons */
+            .flex.flex-wrap.gap-2 {
+                gap: 0.375rem;
+            }
+        }
+
+        /* Small Devices (phones, 480px to 767px) */
+        @media (max-width: 767px) {
+
+            /* Framework Grid - 2 columns */
+            #frameworkGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 6px !important;
+            }
+
+            /* Color Grid - 3 columns */
+            #colorGrid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 6px !important;
+            }
+
+            /* Feature toggles - 2 columns */
+            .grid.grid-cols-3 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 6px !important;
+            }
+
+            /* Select cards - Compact */
+            .select-card {
+                padding: 10px;
+            }
+
+            .select-card .text-2xl {
+                font-size: 1.25rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .select-card .text-xs {
+                font-size: 10px;
+            }
+
+            /* Color cards - Smaller */
+            .color-card {
+                padding: 6px;
+            }
+
+            .color-card .w-5 {
+                width: 14px;
+                height: 14px;
+            }
+
+            /* How it works - Stack */
+            #how-it-works .grid.md\:grid-cols-3 {
+                gap: 1.5rem;
+            }
+
+            /* How it works step boxes */
+            #how-it-works .w-16 {
+                width: 48px;
+                height: 48px;
+                font-size: 1.25rem;
+            }
+
+            /* Hide connection line */
+            #how-it-works .hidden.md\:block {
+                display: none !important;
+            }
+
+            /* Modal compact */
+            #historyModal>div:last-child {
+                margin: 0.75rem;
+                max-height: calc(100vh - 1.5rem);
+                border-radius: 20px;
+            }
+
+            /* Scores grid smaller */
+            .grid.grid-cols-3 .relative.w-20 {
+                width: 56px;
+                height: 56px;
+            }
+
+            .grid.grid-cols-3 .text-xl {
+                font-size: 0.875rem;
+            }
+
+            /* Tab scroll */
+            .flex.border-b.border-gray-100 {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 0.375rem;
+                gap: 0.25rem;
+            }
+
+            /* Tab content compact */
+            .tab-content {
+                max-height: 280px;
+            }
+
+            .tab-content.p-4 {
+                padding: 0.75rem;
+            }
+
+            /* Actions buttons */
+            .flex.flex-wrap.gap-2 button {
+                flex: 1 1 auto;
+                min-width: 50px;
+                padding: 10px 12px;
+            }
+
+            /* LLM Prompt compact */
+            #llmPrompt {
+                font-size: 10px;
+            }
+
+            /* Footer compact */
+            footer {
+                padding-top: 1.5rem;
+                padding-bottom: 1.5rem;
+            }
+
+            /* Features section cards */
+            #features .card-soft {
+                padding: 1.25rem;
+            }
+
+            #features .card-soft .mb-6 {
+                margin-bottom: 0.75rem;
+            }
+
+            #features .card-soft .mb-3 {
+                margin-bottom: 0.375rem;
+            }
+        }
+
+        /* Medium Devices (tablets, 768px to 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+
+            /* Slightly larger elements */
+            .btn-primary,
+            .btn-secondary,
+            .btn-purple {
+                padding: 12px 24px;
+                font-size: 15px;
+            }
+
+            .card-soft {
+                padding: 1.25rem;
+                border-radius: 18px;
+            }
+
+            .feature-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 24px;
+            }
+
+            .step-number {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            section {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+
+            .progress-ring {
+                width: 68px !important;
+                height: 68px !important;
+            }
+
+            .tab-btn {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+
+            #frameworkGrid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            #colorGrid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        /* Large Devices (desktops, 1024px and up) */
+        @media (min-width: 1024px) {
+
+            /* Full desktop sizes */
+            .btn-primary,
+            .btn-secondary,
+            .btn-purple {
+                padding: 14px 28px;
+                font-size: 16px;
+                border-radius: 16px;
+            }
+
+            .card-soft {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 26px;
+                border-radius: 18px;
+            }
+
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                border-radius: 12px;
+            }
+
+            section {
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+
+            section.min-h-screen {
+                min-height: 100vh;
+            }
+
+            .progress-ring {
+                width: 80px !important;
+                height: 80px !important;
+            }
+
+            .tab-btn {
+                padding: 12px 24px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            .toast {
+                left: auto;
+                right: 24px;
+                bottom: 24px;
+                border-radius: 16px;
+            }
+
+            #emptyState,
+            #loadingState {
+                padding: 3rem;
+            }
+
+            #emptyState .w-24,
+            #loadingState .w-24 {
+                width: 96px;
+                height: 96px;
+            }
+
+            #features .card-soft {
+                padding: 2rem;
+            }
+        }
+
+        /* Mobile Menu Button (hidden by default, shown on mobile) */
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: #f3f4f6;
+                cursor: pointer;
+            }
+
+            /* Hide nav links on mobile */
+            nav .hidden.md\:flex {
+                display: none !important;
+            }
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            max-width: 80vw;
+            height: 100%;
+            background: white;
+            padding: 24px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-nav.open .mobile-nav-content {
+            transform: translateX(0);
+        }
+
+        /* Touch-friendly sizes */
+        @media (max-width: 767px) {
+
+            /* Minimum touch target size 44x44px */
+            button,
+            a,
+            input[type="checkbox"],
+            select,
+            .select-card,
+            .color-card {
+                min-height: 44px;
+            }
+
+            /* Larger checkboxes */
+            input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+            }
+
+            /* Select dropdowns */
+            select {
+                font-size: 16px;
+                /* Prevents zoom on iOS */
+            }
+
+            /* Textarea */
+            textarea {
+                font-size: 16px;
+                /* Prevents zoom on iOS */
+            }
+
+            /* Input fields */
+            input {
+                font-size: 16px;
+                /* Prevents zoom on iOS */
+            }
+        }
+
+        /* Safe area for notched phones */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+            }
+
+            .toast {
+                bottom: max(16px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Landscape mode fixes */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .min-h-screen {
+                min-height: auto;
+            }
+
+            section {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+
+            nav,
+            .toast,
+            #historyModal,
+            .btn-primary,
+            .btn-secondary,
+            .btn-purple {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+            <div
+                class="flex items-center justify-between bg-white/80 backdrop-blur-xl rounded-2xl px-4 sm:px-6 py-3 shadow-lg shadow-black/5 border border-white/50">
+                <a href="#" class="flex items-center gap-2 sm:gap-3">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#FF6B6B] to-[#9B5DE5] flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <span class="text-lg sm:text-xl font-bold gradient-text">Product Vision</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features"
+                        class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Features</a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">How
+                        It Works</a>
+                    <a href="#generator"
+                        class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Generator</a>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="showHistory()"
+                        class="p-2 sm:p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors" title="History">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </button>
+                    <button onclick="scrollToGenerator()" class="hidden sm:block btn-primary py-2.5 px-5 text-sm">
+                        Get Started
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileNav()"
+                        class="md:hidden p-2 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors"
+                        id="mobileMenuBtn" aria-label="Open menu">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="mobile-nav" onclick="closeMobileNav(event)">
+        <div class="mobile-nav-content" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-8">
+                <span class="text-xl font-bold gradient-text">Menu</span>
+                <button onclick="closeMobileNav()"
+                    class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors" aria-label="Close menu">
+                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="#features" onclick="closeMobileNav()"
+                    class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 transition-colors">
+                    <span class="text-xl">✨</span>
+                    <span class="font-medium text-gray-700">Features</span>
+                </a>
+                <a href="#how-it-works" onclick="closeMobileNav()"
+                    class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 transition-colors">
+                    <span class="text-xl">🎯</span>
+                    <span class="font-medium text-gray-700">How It Works</span>
+                </a>
+                <a href="#generator" onclick="closeMobileNav()"
+                    class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 transition-colors">
+                    <span class="text-xl">⚡</span>
+                    <span class="font-medium text-gray-700">Generator</span>
+                </a>
+                <hr class="border-gray-200 my-2">
+                <button onclick="closeMobileNav(); scrollToGenerator();"
+                    class="btn-primary py-3 px-6 text-center w-full">
+                    Get Started
+                </button>
+            </div>
+            <div class="absolute bottom-6 left-6 right-6 text-center">
+                <p class="text-xs text-gray-400">Created by <span class="text-[#9B5DE5] font-medium">Hallu
+                        Dodamani</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 sm:pt-24 overflow-hidden">
+        <!-- Background Shapes (hidden on small mobile for performance) -->
+        <div class="float-shape w-48 sm:w-72 md:w-96 h-48 sm:h-72 md:h-96 bg-[#FF6B6B] top-20 -left-24 sm:-left-48"
+            style="animation-delay: 0s;"></div>
+        <div class="float-shape w-40 sm:w-60 md:w-80 h-40 sm:h-60 md:h-80 bg-[#4ECDC4] top-40 right-0"
+            style="animation-delay: -2s;"></div>
+        <div class="float-shape w-36 sm:w-56 md:w-72 h-36 sm:h-56 md:h-72 bg-[#9B5DE5] bottom-20 left-1/3"
+            style="animation-delay: -4s;"></div>
+        <div class="float-shape w-32 sm:w-48 md:w-64 h-32 sm:h-48 md:h-64 bg-[#FFD93D] bottom-40 right-1/4"
+            style="animation-delay: -6s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-20">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Badge -->
+                <div
+                    class="inline-flex items-center gap-2 bg-white rounded-full px-5 py-2 shadow-lg shadow-black/5 mb-8 animate-slideUp">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-sm font-semibold text-gray-600">Free to Use • No Signup Required</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-8 animate-slideUp"
+                    style="animation-delay: 0.1s;">
+                    Turn Your Ideas Into
+                    <span class="gradient-text block mt-2">Build-Ready Product Specs</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-xl md:text-2xl text-gray-500 max-w-2xl mx-auto mb-12 animate-slideUp"
+                    style="animation-delay: 0.2s;">
+                    Describe your product idea in plain English. Get a complete specification with user stories,
+                    API design, and LLM-ready prompts.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-slideUp"
+                    style="animation-delay: 0.3s;">
+                    <button onclick="scrollToGenerator()"
+                        class="btn-primary text-lg flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Start Creating Now
+                    </button>
+                    <button onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})"
+                        class="bg-white text-gray-700 font-bold rounded-2xl px-8 py-4 shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        See How It Works
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 max-w-3xl mx-auto animate-slideUp"
+                    style="animation-delay: 0.4s;">
+                    <div class="card-flat p-3 sm:p-4 md:p-5 text-center">
+                        <div class="text-xl sm:text-2xl md:text-3xl font-black gradient-text">11</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">Spec Sections</div>
+                    </div>
+                    <div class="card-flat p-3 sm:p-4 md:p-5 text-center">
+                        <div class="text-xl sm:text-2xl md:text-3xl font-black gradient-text">8+</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">Tech Stacks</div>
+                    </div>
+                    <div class="card-flat p-3 sm:p-4 md:p-5 text-center">
+                        <div class="text-xl sm:text-2xl md:text-3xl font-black gradient-text">12</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">Color Themes</div>
+                    </div>
+                    <div class="card-flat p-3 sm:p-4 md:p-5 text-center">
+                        <div class="text-xl sm:text-2xl md:text-3xl font-black gradient-text">∞</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">Free Forever</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <div class="w-8 h-12 rounded-full border-2 border-gray-300 flex items-start justify-center p-2">
+                <div class="w-1.5 h-3 bg-gray-400 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-12 sm:py-16 md:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 md:mb-16">
+                <span class="badge badge-coral mb-3 sm:mb-4">✨ Features</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 md:mb-6">Everything You
+                    Need</h2>
+                <p class="text-base sm:text-lg md:text-xl text-gray-500 max-w-2xl mx-auto">From rough idea to complete
+                    specification in minutes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+                <!-- Feature 1 -->
+                <div class="card-soft p-8">
+                    <div class="feature-icon bg-gradient-to-br from-[#FFE5E5] to-[#FFF0F0] mb-6">💡</div>
+                    <h3 class="text-xl font-bold mb-3">Smart Idea Analysis</h3>
+                    <p class="text-gray-500">Real-time analysis with clarity scoring and intelligent suggestions to
+                        improve your idea.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card-soft p-8">
+                    <div class="feature-icon bg-gradient-to-br from-[#E0F7F5] to-[#F0FFFE] mb-6">📖</div>
+                    <h3 class="text-xl font-bold mb-3">User Stories</h3>
+                    <p class="text-gray-500">Auto-generate user stories in agile format ready for your development team.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card-soft p-8">
+                    <div class="feature-icon bg-gradient-to-br from-[#F3E8FF] to-[#FAF5FF] mb-6">🔌</div>
+                    <h3 class="text-xl font-bold mb-3">API Design</h3>
+                    <p class="text-gray-500">RESTful API endpoint suggestions with methods, paths, and descriptions.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card-soft p-8">
+                    <div class="feature-icon bg-gradient-to-br from-[#FFF9E0] to-[#FFFEF5] mb-6">🗄️</div>
+                    <h3 class="text-xl font-bold mb-3">Database Schema</h3>
+                    <p class="text-gray-500">Visual entity-relationship design with fields, types, and relationships.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card-soft p-8">
+                    <div class="feature-icon bg-gradient-to-br from-[#E8F1FA] to-[#F5F9FD] mb-6">🎨</div>
+                    <h3 class="text-xl font-bold mb-3">Tech & Color Selection</h3>
+                    <p class="text-gray-500">Choose your tech stack, CSS framework, and color palette for the output.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card-soft p-8">
+                    <div class="feature-icon bg-gradient-to-br from-[#FFE5E5] to-[#F3E8FF] mb-6">🤖</div>
+                    <h3 class="text-xl font-bold mb-3">LLM-Ready Prompts</h3>
+                    <p class="text-gray-500">Copy-ready prompts to use in ChatGPT, Claude, or any AI code generator.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-12 sm:py-16 md:py-24 bg-gradient-to-b from-white to-gray-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12 md:mb-16">
+                <span class="badge badge-teal mb-3 sm:mb-4">🎯 Process</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 md:mb-6">How It Works
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl text-gray-500 max-w-2xl mx-auto">Three simple steps to
+                    transform your idea.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative">
+                <!-- Connection Line -->
+                <div
+                    class="hidden md:block absolute top-16 left-1/4 right-1/4 h-1 bg-gradient-to-r from-[#FF6B6B] via-[#9B5DE5] to-[#4ECDC4] rounded-full">
+                </div>
+
+                <!-- Step 1 -->
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6B6B] to-[#FF8E8E] rounded-2xl flex items-center justify-center text-white text-2xl font-black mb-6 shadow-lg shadow-[#FF6B6B]/30">
+                        1</div>
+                    <h3 class="text-2xl font-bold mb-4">Describe Your Idea</h3>
+                    <p class="text-gray-500">Type your product idea in plain English. No technical jargon needed.</p>
+                    <div class="mt-6 card-flat p-4 text-left">
+                        <p class="text-sm text-gray-600 italic">"I want an app where people can rent tools from
+                            neighbors..."</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-[#9B5DE5] to-[#B57BED] rounded-2xl flex items-center justify-center text-white text-2xl font-black mb-6 shadow-lg shadow-[#9B5DE5]/30">
+                        2</div>
+                    <h3 class="text-2xl font-bold mb-4">Customize Options</h3>
+                    <p class="text-gray-500">Choose your tech stack, color palette, and feature preferences.</p>
+                    <div class="mt-6 flex flex-wrap justify-center gap-2">
+                        <span class="badge badge-purple">React</span>
+                        <span class="badge badge-teal">Tailwind</span>
+                        <span class="badge badge-coral">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-[#4ECDC4] to-[#6EE7E0] rounded-2xl flex items-center justify-center text-white text-2xl font-black mb-6 shadow-lg shadow-[#4ECDC4]/30">
+                        3</div>
+                    <h3 class="text-2xl font-bold mb-4">Get Your Spec</h3>
+                    <p class="text-gray-500">Receive a complete, build-ready specification instantly.</p>
+                    <div class="mt-6 card-flat p-4 flex items-center justify-center gap-3 text-sm text-gray-600">
+                        <span>📋 Full Spec</span>
+                        <span>•</span>
+                        <span>🤖 LLM Prompt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Section -->
+    <section id="generator" class="py-12 sm:py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-6 sm:mb-8 md:mb-12">
+                <span class="badge badge-purple mb-3 sm:mb-4">⚡ Generator</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 md:mb-6">Create Your
+                    Product Vision</h2>
+                <p class="text-base sm:text-lg md:text-xl text-gray-500 max-w-2xl mx-auto">Fill in the details below and
+                    generate your complete
+                    specification.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-3 sm:space-y-4">
+                <!-- Input Panel -->
+                <div class="space-y-3">
+                    <!-- Step 1: Idea Input -->
+                    <div class="card-soft overflow-hidden" style="border-radius: 14px;">
+                        <div class="bg-gradient-to-r from-[#FF6B6B] to-[#FF8E8E] p-2.5 sm:p-3 flex items-center gap-2">
+                            <div class="step-number bg-white/20" style="width: 26px; height: 26px; font-size: 12px;">1
+                            </div>
+                            <h3 class="font-bold text-white text-xs sm:text-sm">Describe Your Idea</h3>
+                        </div>
+                        <div class="p-2.5 sm:p-3 space-y-2.5">
+                            <div class="relative">
+                                <textarea id="ideaInput" rows="3"
+                                    class="w-full p-2.5 sm:p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm text-gray-800 placeholder-gray-400 resize-none transition-all"
+                                    placeholder="Example: I want a mobile app where busy parents can share carpool schedules..."
+                                    oninput="analyzeIdea()"></textarea>
+                                <div class="absolute bottom-2 right-2 flex items-center gap-2">
+                                    <span id="charCount" class="text-[10px] text-gray-400">0 chars</span>
+                                </div>
+                            </div>
+
+                            <!-- Strength Indicator -->
+                            <div id="strengthContainer" class="hidden">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm text-gray-500">Idea Clarity</span>
+                                    <span id="strengthLabel"
+                                        class="text-sm font-bold text-[#FF6B6B]">Analyzing...</span>
+                                </div>
+                                <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                                    <div id="strengthBar"
+                                        class="h-full bg-gradient-to-r from-[#FF6B6B] to-[#9B5DE5] rounded-full transition-all duration-500"
+                                        style="width: 0%"></div>
+                                </div>
+                                <div id="suggestions" class="mt-3 flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <!-- Quick Examples -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-xs text-gray-400">Try:</span>
+                                <button onclick="setExample('saas')"
+                                    class="text-xs px-2 py-1 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-600 transition-colors">SaaS</button>
+                                <button onclick="setExample('marketplace')"
+                                    class="text-xs px-2 py-1 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-600 transition-colors">Marketplace</button>
+                                <button onclick="setExample('mobile')"
+                                    class="text-xs px-2 py-1 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-600 transition-colors">Mobile</button>
+                                <button onclick="setExample('ai')"
+                                    class="text-xs px-2 py-1 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-600 transition-colors">AI
+                                    Tool</button>
+                            </div>
+
+                            <!-- Product Type & Detail -->
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 mb-1">Product Type</label>
+                                    <select id="productType"
+                                        class="w-full p-2 bg-gray-50 border border-gray-100 rounded-lg text-xs text-gray-800 cursor-pointer">
+                                        <option value="webapp">🌐 Web App</option>
+                                        <option value="mobile">📱 Mobile App</option>
+                                        <option value="website">📄 Website</option>
+                                        <option value="api">⚙️ API / Backend</option>
+                                        <option value="desktop">🖥️ Desktop App</option>
+                                        <option value="extension">🧩 Extension</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 mb-1">Detail Level</label>
+                                    <select id="detailLevel"
+                                        class="w-full p-2 bg-gray-50 border border-gray-100 rounded-lg text-xs text-gray-800 cursor-pointer">
+                                        <option value="basic">⚡ Basic</option>
+                                        <option value="standard" selected>📊 Standard</option>
+                                        <option value="detailed">📚 Detailed</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Tech Stack -->
+                    <div class="card-soft overflow-hidden" style="border-radius: 14px;">
+                        <button onclick="toggleSection('techSection')"
+                            class="w-full bg-gradient-to-r from-[#9B5DE5] to-[#B57BED] p-2.5 sm:p-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="step-number bg-white/20"
+                                    style="width: 26px; height: 26px; font-size: 12px;">2</div>
+                                <h3 class="font-bold text-white text-xs sm:text-sm">Tech Stack & Styling</h3>
+                            </div>
+                            <svg id="techSectionIcon" class="w-4 h-4 text-white transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="techSection" class="collapsible open">
+                            <div class="p-2.5 sm:p-3 space-y-3">
+                                <!-- Framework Grid -->
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 mb-2">Frontend</label>
+                                    <div class="grid grid-cols-4 gap-1.5" id="frameworkGrid">
+                                        <button onclick="selectFramework('html')" data-fw="html"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">🌐</div>
+                                            <div class="text-xs font-medium text-gray-600">HTML/CSS/JS</div>
+                                        </button>
+                                        <button onclick="selectFramework('react')" data-fw="react"
+                                            class="select-card text-center active">
+                                            <div class="text-2xl mb-1">⚛️</div>
+                                            <div class="text-xs font-medium text-gray-600">React</div>
+                                        </button>
+                                        <button onclick="selectFramework('vue')" data-fw="vue"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">💚</div>
+                                            <div class="text-xs font-medium text-gray-600">Vue.js</div>
+                                        </button>
+                                        <button onclick="selectFramework('nextjs')" data-fw="nextjs"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">▲</div>
+                                            <div class="text-xs font-medium text-gray-600">Next.js</div>
+                                        </button>
+                                        <button onclick="selectFramework('svelte')" data-fw="svelte"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">🔥</div>
+                                            <div class="text-xs font-medium text-gray-600">Svelte</div>
+                                        </button>
+                                        <button onclick="selectFramework('angular')" data-fw="angular"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">🅰️</div>
+                                            <div class="text-xs font-medium text-gray-600">Angular</div>
+                                        </button>
+                                        <button onclick="selectFramework('flutter')" data-fw="flutter"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">🐦</div>
+                                            <div class="text-xs font-medium text-gray-600">Flutter</div>
+                                        </button>
+                                        <button onclick="selectFramework('rn')" data-fw="rn"
+                                            class="select-card text-center">
+                                            <div class="text-2xl mb-1">📱</div>
+                                            <div class="text-xs font-medium text-gray-600">React Native</div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Additional Options -->
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-500 mb-2">CSS
+                                            Framework</label>
+                                        <select id="cssFramework"
+                                            class="w-full p-2.5 bg-gray-50 border-2 border-gray-100 rounded-xl text-sm text-gray-800 cursor-pointer">
+                                            <option value="tailwind">Tailwind CSS</option>
+                                            <option value="bootstrap">Bootstrap</option>
+                                            <option value="material">Material UI</option>
+                                            <option value="chakra">Chakra UI</option>
+                                            <option value="plain">Plain CSS</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-500 mb-2">Language</label>
+                                        <select id="language"
+                                            class="w-full p-2.5 bg-gray-50 border-2 border-gray-100 rounded-xl text-sm text-gray-800 cursor-pointer">
+                                            <option value="typescript">TypeScript</option>
+                                            <option value="javascript">JavaScript</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-500 mb-2">Backend</label>
+                                        <select id="backend"
+                                            class="w-full p-2.5 bg-gray-50 border-2 border-gray-100 rounded-xl text-sm text-gray-800 cursor-pointer">
+                                            <option value="nodejs">Node.js</option>
+                                            <option value="python">Python</option>
+                                            <option value="go">Go</option>
+                                            <option value="ruby">Ruby</option>
+                                            <option value="serverless">Serverless</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Color Palette -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-600 mb-3">Color Palette</label>
+                                    <div class="grid grid-cols-6 gap-2" id="colorGrid">
+                                        <button onclick="selectColor('coral')" data-color="coral"
+                                            class="color-card bg-white active">
+                                            <div class="flex gap-1 justify-center mb-1">
+                                                <div class="w-5 h-5 rounded-full bg-[#FF6B6B]"></div>
+                                                <div class="w-5 h-5 rounded-full bg-[#FF8E8E]"></div>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500">Coral</div>
+                                        </button>
+                                        <button onclick="selectColor('teal')" data-color="teal"
+                                            class="color-card bg-white">
+                                            <div class="flex gap-1 justify-center mb-1">
+                                                <div class="w-5 h-5 rounded-full bg-[#4ECDC4]"></div>
+                                                <div class="w-5 h-5 rounded-full bg-[#6EE7E0]"></div>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500">Teal</div>
+                                        </button>
+                                        <button onclick="selectColor('purple')" data-color="purple"
+                                            class="color-card bg-white">
+                                            <div class="flex gap-1 justify-center mb-1">
+                                                <div class="w-5 h-5 rounded-full bg-[#9B5DE5]"></div>
+                                                <div class="w-5 h-5 rounded-full bg-[#B57BED]"></div>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500">Purple</div>
+                                        </button>
+                                        <button onclick="selectColor('ocean')" data-color="ocean"
+                                            class="color-card bg-white">
+                                            <div class="flex gap-1 justify-center mb-1">
+                                                <div class="w-5 h-5 rounded-full bg-[#0EA5E9]"></div>
+                                                <div class="w-5 h-5 rounded-full bg-[#38BDF8]"></div>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500">Ocean</div>
+                                        </button>
+                                        <button onclick="selectColor('forest')" data-color="forest"
+                                            class="color-card bg-white">
+                                            <div class="flex gap-1 justify-center mb-1">
+                                                <div class="w-5 h-5 rounded-full bg-[#10B981]"></div>
+                                                <div class="w-5 h-5 rounded-full bg-[#34D399]"></div>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500">Forest</div>
+                                        </button>
+                                        <button onclick="selectColor('sunset')" data-color="sunset"
+                                            class="color-card bg-white">
+                                            <div class="flex gap-1 justify-center mb-1">
+                                                <div class="w-5 h-5 rounded-full bg-[#F97316]"></div>
+                                                <div class="w-5 h-5 rounded-full bg-[#FB923C]"></div>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500">Sunset</div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Features -->
+                    <div class="card-soft overflow-hidden" style="border-radius: 14px;">
+                        <button onclick="toggleSection('featuresSection')"
+                            class="w-full bg-gradient-to-r from-[#4ECDC4] to-[#6EE7E0] p-2.5 sm:p-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="step-number bg-white/20"
+                                    style="width: 26px; height: 26px; font-size: 12px;">3</div>
+                                <h3 class="font-bold text-white text-xs sm:text-sm">Features & Integrations</h3>
+                            </div>
+                            <svg id="featuresSectionIcon" class="w-4 h-4 text-white transition-transform rotate-180"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="featuresSection" class="collapsible">
+                            <div class="p-6 space-y-4">
+                                <!-- Feature Toggles -->
+                                <div class="grid grid-cols-3 gap-3">
+                                    <label
+                                        class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                        <input type="checkbox" id="optAuth" checked
+                                            class="w-4 h-4 rounded text-[#FF6B6B] border-gray-300 focus:ring-[#FF6B6B]">
+                                        <span class="text-sm text-gray-700">🔐 Auth</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                        <input type="checkbox" id="optDatabase" checked
+                                            class="w-4 h-4 rounded text-[#FF6B6B] border-gray-300 focus:ring-[#FF6B6B]">
+                                        <span class="text-sm text-gray-700">🗄️ Database</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                        <input type="checkbox" id="optPayments"
+                                            class="w-4 h-4 rounded text-[#FF6B6B] border-gray-300 focus:ring-[#FF6B6B]">
+                                        <span class="text-sm text-gray-700">💳 Payments</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                        <input type="checkbox" id="optRealtime"
+                                            class="w-4 h-4 rounded text-[#FF6B6B] border-gray-300 focus:ring-[#FF6B6B]">
+                                        <span class="text-sm text-gray-700">⚡ Real-time</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                        <input type="checkbox" id="optAI"
+                                            class="w-4 h-4 rounded text-[#FF6B6B] border-gray-300 focus:ring-[#FF6B6B]">
+                                        <span class="text-sm text-gray-700">🤖 AI/ML</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+                                        <input type="checkbox" id="optAnalytics"
+                                            class="w-4 h-4 rounded text-[#FF6B6B] border-gray-300 focus:ring-[#FF6B6B]">
+                                        <span class="text-sm text-gray-700">📊 Analytics</span>
+                                    </label>
+                                </div>
+
+                                <!-- Integrations -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-600 mb-3">Integrations</label>
+                                    <div class="flex flex-wrap gap-2" id="integrations">
+                                        <button onclick="toggleIntegration(this)" data-int="stripe"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">Stripe</button>
+                                        <button onclick="toggleIntegration(this)" data-int="firebase"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">Firebase</button>
+                                        <button onclick="toggleIntegration(this)" data-int="supabase"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">Supabase</button>
+                                        <button onclick="toggleIntegration(this)" data-int="openai"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">OpenAI</button>
+                                        <button onclick="toggleIntegration(this)" data-int="aws"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">AWS</button>
+                                        <button onclick="toggleIntegration(this)" data-int="twilio"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">Twilio</button>
+                                        <button onclick="toggleIntegration(this)" data-int="sendgrid"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">SendGrid</button>
+                                        <button onclick="toggleIntegration(this)" data-int="vercel"
+                                            class="px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200 transition-colors">Vercel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generateBtn" onclick="generateSpec()"
+                        class="w-full btn-primary text-sm sm:text-base flex items-center justify-center gap-2"
+                        style="padding: 12px 20px; border-radius: 12px;">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Generate Product Vision
+                    </button>
+                </div>
+
+                <!-- Output Panel -->
+                <div id="outputPanel" class="mt-4">
+                    <!-- Empty State -->
+                    <div id="emptyState" class="card-soft p-6 sm:p-8 text-center" style="border-radius: 14px;">
+                        <div
+                            class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 bg-gradient-to-br from-[#FFE5E5] to-[#F3E8FF] rounded-2xl flex items-center justify-center animate-pulse-slow">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#FF6B6B]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-2">Your Spec Will Appear Here</h3>
+                        <p class="text-xs sm:text-sm text-gray-500 max-w-xs mx-auto">Describe your idea and click
+                            "Generate" to create your specification.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingState" class="hidden card-soft p-6 sm:p-8 text-center" style="border-radius: 14px;">
+                        <div
+                            class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 bg-gradient-to-br from-[#FFE5E5] to-[#F3E8FF] rounded-2xl flex items-center justify-center">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#FF6B6B] animate-spin" fill="none"
+                                viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                    stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-2">Generating<span
+                                class="animate-pulse">...</span></h3>
+                        <p class="text-xs sm:text-sm text-gray-500 mb-4">Creating your specification...</p>
+                        <div class="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden max-w-xs mx-auto">
+                            <div id="progressBar"
+                                class="h-full bg-gradient-to-r from-[#FF6B6B] to-[#9B5DE5] rounded-full transition-all duration-300"
+                                style="width: 0%"></div>
+                        </div>
+                        <div class="mt-3 text-xs text-gray-400" id="loadingStep">Analyzing idea...</div>
+                    </div>
+
+                    <!-- Result State -->
+                    <div id="resultState" class="hidden space-y-4">
+                        <!-- Scores -->
+                        <div class="card-soft p-6">
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="text-center">
+                                    <div class="relative w-20 h-20 mx-auto mb-2">
+                                        <svg class="w-20 h-20 progress-ring">
+                                            <circle cx="40" cy="40" r="36" stroke="#F3F4F6" stroke-width="6"
+                                                fill="none" />
+                                            <circle id="feasibilityRing" cx="40" cy="40" r="36" stroke="#10B981"
+                                                stroke-width="6" fill="none" class="progress-ring-circle"
+                                                stroke-dasharray="226.2" stroke-dashoffset="226.2" />
+                                        </svg>
+                                        <span id="feasibilityScore"
+                                            class="absolute inset-0 flex items-center justify-center text-xl font-bold text-[#10B981]">0</span>
+                                    </div>
+                                    <div class="text-sm text-gray-500">Feasibility</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="relative w-20 h-20 mx-auto mb-2">
+                                        <svg class="w-20 h-20 progress-ring">
+                                            <circle cx="40" cy="40" r="36" stroke="#F3F4F6" stroke-width="6"
+                                                fill="none" />
+                                            <circle id="complexityRing" cx="40" cy="40" r="36" stroke="#9B5DE5"
+                                                stroke-width="6" fill="none" class="progress-ring-circle"
+                                                stroke-dasharray="226.2" stroke-dashoffset="226.2" />
+                                        </svg>
+                                        <span id="complexityScore"
+                                            class="absolute inset-0 flex items-center justify-center text-xl font-bold text-[#9B5DE5]">0</span>
+                                    </div>
+                                    <div class="text-sm text-gray-500">Complexity</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="relative w-20 h-20 mx-auto mb-2">
+                                        <svg class="w-20 h-20 progress-ring">
+                                            <circle cx="40" cy="40" r="36" stroke="#F3F4F6" stroke-width="6"
+                                                fill="none" />
+                                            <circle id="marketRing" cx="40" cy="40" r="36" stroke="#FF6B6B"
+                                                stroke-width="6" fill="none" class="progress-ring-circle"
+                                                stroke-dasharray="226.2" stroke-dashoffset="226.2" />
+                                        </svg>
+                                        <span id="marketScore"
+                                            class="absolute inset-0 flex items-center justify-center text-xl font-bold text-[#FF6B6B]">0</span>
+                                    </div>
+                                    <div class="text-sm text-gray-500">Market Fit</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline & Cost -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="card-soft p-4">
+                                <div class="text-sm text-gray-500 mb-1">Est. Timeline</div>
+                                <div id="timeline" class="text-2xl font-bold text-gray-800">4-6 weeks</div>
+                            </div>
+                            <div class="card-soft p-4">
+                                <div class="text-sm text-gray-500 mb-1">Est. Cost</div>
+                                <div id="cost" class="text-2xl font-bold text-gray-800">$8K-15K</div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="card-soft p-4">
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="copyFullSpec()"
+                                    class="flex-1 py-3 px-4 btn-primary text-sm flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                    </svg>
+                                    Copy All
+                                </button>
+                                <button onclick="copyPrompt()"
+                                    class="flex-1 py-3 px-4 btn-purple text-sm flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                    </svg>
+                                    Prompt
+                                </button>
+                                <button onclick="exportJSON()"
+                                    class="py-3 px-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
+                                    title="Export JSON">
+                                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                    </svg>
+                                </button>
+                                <button onclick="downloadMD()"
+                                    class="py-3 px-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
+                                    title="Download .md">
+                                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </button>
+                                <button onclick="regenerateSpec()"
+                                    class="py-3 px-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
+                                    title="Regenerate">
+                                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="card-soft overflow-hidden">
+                            <div class="flex border-b border-gray-100 p-2 gap-1 overflow-x-auto hide-scrollbar">
+                                <button onclick="switchTab('spec')" class="tab-btn active" data-tab="spec">📋
+                                    Spec</button>
+                                <button onclick="switchTab('stories')" class="tab-btn" data-tab="stories">📖
+                                    Stories</button>
+                                <button onclick="switchTab('api')" class="tab-btn" data-tab="api">🔌 API</button>
+                                <button onclick="switchTab('schema')" class="tab-btn" data-tab="schema">🗄️
+                                    Schema</button>
+                            </div>
+
+                            <div id="tabSpec" class="tab-content p-4 max-h-96 overflow-y-auto">
+                                <div id="specContent" class="space-y-4"></div>
+                            </div>
+                            <div id="tabStories" class="tab-content hidden p-4 max-h-96 overflow-y-auto">
+                                <div id="storiesContent" class="space-y-3"></div>
+                            </div>
+                            <div id="tabApi" class="tab-content hidden p-4 max-h-96 overflow-y-auto">
+                                <div id="apiContent" class="space-y-2"></div>
+                            </div>
+                            <div id="tabSchema" class="tab-content hidden p-4 max-h-96 overflow-y-auto">
+                                <div id="schemaContent" class="space-y-3"></div>
+                            </div>
+                        </div>
+
+                        <!-- LLM Prompt -->
+                        <div class="card-soft overflow-hidden border-2 border-[#FF6B6B]/20">
+                            <div
+                                class="p-4 border-b border-gray-100 bg-gradient-to-r from-[#FFE5E5] to-[#F3E8FF] flex items-center justify-between">
+                                <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                                    <span class="text-lg">🤖</span>
+                                    LLM-Ready Prompt
+                                </h3>
+                                <button onclick="copyPrompt()"
+                                    class="px-3 py-1.5 bg-[#FF6B6B] text-white text-xs font-bold rounded-lg flex items-center gap-1 hover:bg-[#FF5252] transition-colors">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="p-4 max-h-64 overflow-y-auto bg-gray-50">
+                                <pre id="llmPrompt" class="text-sm text-gray-700 whitespace-pre-wrap font-mono"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 sm:py-12 border-t border-gray-100 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div
+                class="flex flex-col items-center gap-4 sm:gap-6 text-center md:flex-row md:justify-between md:text-left">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#FF6B6B] to-[#9B5DE5] flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <span class="text-base sm:text-lg font-bold gradient-text">Product Vision</span>
+                </div>
+                <div class="text-center md:text-center">
+                    <p class="text-sm sm:text-base text-gray-500">Transform your ideas into reality. Built for builders.
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Created by <span
+                            class="font-semibold text-[#9B5DE5]">Hallu Dodamani</span></p>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-400">© 2025 Hallu Dodamani. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-black/30 backdrop-blur-sm" onclick="closeHistory()"></div>
+        <div class="relative bg-white rounded-3xl w-full max-w-md shadow-2xl animate-slideUp">
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">📜 Recent Specs</h3>
+                    <button onclick="closeHistory()"
+                        class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-xl transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="historyList" class="p-4 max-h-80 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <div
+            class="w-10 h-10 bg-gradient-to-br from-[#10B981] to-[#34D399] rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+        <span id="toastMessage" class="font-semibold text-gray-800">Success!</span>
+    </div>
+
+    <script>
+        // State
+        let currentSpec = null;
+        let selectedFramework = 'react';
+        let selectedColor = 'coral';
+        let selectedIntegrations = [];
+
+        // Color Palettes
+        const colorPalettes = {
+            coral: { primary: '#FF6B6B', secondary: '#FF8E8E', accent: '#FFB4B4' },
+            teal: { primary: '#4ECDC4', secondary: '#6EE7E0', accent: '#A7F3F0' },
+            purple: { primary: '#9B5DE5', secondary: '#B57BED', accent: '#D4A5F5' },
+            ocean: { primary: '#0EA5E9', secondary: '#38BDF8', accent: '#7DD3FC' },
+            forest: { primary: '#10B981', secondary: '#34D399', accent: '#6EE7B7' },
+            sunset: { primary: '#F97316', secondary: '#FB923C', accent: '#FDBA74' }
+        };
+
+        // Framework Names
+        const frameworkNames = {
+            html: 'HTML/CSS/JavaScript',
+            react: 'React',
+            vue: 'Vue.js',
+            nextjs: 'Next.js',
+            svelte: 'SvelteKit',
+            angular: 'Angular',
+            flutter: 'Flutter',
+            rn: 'React Native'
+        };
+
+        // Examples
+        const examples = {
+            saas: 'I want to build a SaaS platform for project management where teams can create projects, assign tasks, track time, collaborate in real-time, and generate reports. It should have subscription billing, team workspaces, and integrations with popular tools like Slack and GitHub.',
+            marketplace: 'I want to create a marketplace where local artisans can sell handmade products. Buyers can browse by category, add items to cart, checkout with secure payment, and leave reviews. Sellers need a dashboard to manage listings, orders, and earnings.',
+            mobile: 'I want a mobile app for fitness tracking where users can log workouts, track calories, set goals, view progress charts, and connect with friends for accountability. It should sync with wearables and provide personalized workout recommendations.',
+            ai: 'I want to build an AI-powered writing assistant that helps content creators generate blog posts, social media content, and marketing copy. It should learn user preferences, maintain brand voice consistency, and provide SEO suggestions.'
+        };
+
+        // Utility Functions
+        function scrollToGenerator() {
+            document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Mobile Navigation Functions
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.toggle('open');
+            document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+        }
+
+        function closeMobileNav(event) {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            const icon = document.getElementById(id + 'Icon');
+            section.classList.toggle('open');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Selection Functions
+        function selectFramework(fw) {
+            selectedFramework = fw;
+            document.querySelectorAll('#frameworkGrid .select-card').forEach(c => {
+                c.classList.toggle('active', c.dataset.fw === fw);
+            });
+        }
+
+        function selectColor(color) {
+            selectedColor = color;
+            document.querySelectorAll('#colorGrid .color-card').forEach(c => {
+                c.classList.toggle('active', c.dataset.color === color);
+            });
+        }
+
+        function toggleIntegration(el) {
+            const int = el.dataset.int;
+            const idx = selectedIntegrations.indexOf(int);
+            if (idx > -1) {
+                selectedIntegrations.splice(idx, 1);
+                el.classList.remove('bg-[#FF6B6B]', 'text-white');
+                el.classList.add('bg-gray-100', 'text-gray-600');
+            } else {
+                selectedIntegrations.push(int);
+                el.classList.add('bg-[#FF6B6B]', 'text-white');
+                el.classList.remove('bg-gray-100', 'text-gray-600');
+            }
+        }
+
+        // Set Example
+        function setExample(type) {
+            document.getElementById('ideaInput').value = examples[type];
+            analyzeIdea();
+        }
+
+        // Analyze Idea
+        function analyzeIdea() {
+            const idea = document.getElementById('ideaInput').value;
+            document.getElementById('charCount').textContent = idea.length + ' chars';
+
+            const container = document.getElementById('strengthContainer');
+            const bar = document.getElementById('strengthBar');
+            const label = document.getElementById('strengthLabel');
+            const suggestions = document.getElementById('suggestions');
+
+            if (idea.length < 20) {
+                container.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+
+            let strength = 0;
+            const missing = [];
+
+            if (idea.length > 50) strength += 15;
+            if (idea.length > 100) strength += 10;
+            if (idea.length > 200) strength += 10;
+            if (/user|customer|people|client/i.test(idea)) strength += 15; else missing.push('Target users');
+            if (/want|need|should|can/i.test(idea)) strength += 10;
+            if (/pay|buy|sell|subscription|monetize/i.test(idea)) strength += 15; else missing.push('Monetization');
+            if (/feature|function|able to/i.test(idea)) strength += 15; else missing.push('Key features');
+            if (/mobile|web|app|platform/i.test(idea)) strength += 10;
+
+            strength = Math.min(100, strength);
+            bar.style.width = strength + '%';
+
+            if (strength < 40) {
+                label.textContent = 'Needs More Detail';
+                label.className = 'text-sm font-bold text-[#F97316]';
+            } else if (strength < 70) {
+                label.textContent = 'Good';
+                label.className = 'text-sm font-bold text-[#9B5DE5]';
+            } else {
+                label.textContent = 'Excellent';
+                label.className = 'text-sm font-bold text-[#10B981]';
+            }
+
+            suggestions.innerHTML = missing.slice(0, 3).map(m =>
+                `<span class="badge badge-yellow">+ ${m}</span>`
+            ).join('');
+        }
+
+        // Tab Switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.tab === tab);
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+        }
+
+        // History
+        function getHistory() {
+            return JSON.parse(localStorage.getItem('pvHistory') || '[]');
+        }
+
+        function saveHistory(spec) {
+            const history = getHistory();
+            history.unshift({
+                id: Date.now(),
+                title: spec.summary.substring(0, 50),
+                spec,
+                date: new Date().toISOString()
+            });
+            if (history.length > 5) history.pop();
+            localStorage.setItem('pvHistory', JSON.stringify(history));
+        }
+
+        function showHistory() {
+            const modal = document.getElementById('historyModal');
+            const list = document.getElementById('historyList');
+            const history = getHistory();
+
+            if (history.length === 0) {
+                list.innerHTML = '<div class="text-center py-8 text-gray-400">No specs generated yet</div>';
+            } else {
+                list.innerHTML = history.map(h => `
+                    <button onclick="loadSpec(${h.id})" class="w-full text-left p-4 bg-gray-50 hover:bg-gray-100 rounded-xl mb-2 transition-colors">
+                        <div class="font-semibold text-gray-800 truncate">${h.title}...</div>
+                        <div class="text-xs text-gray-400 mt-1">${new Date(h.date).toLocaleDateString()}</div>
+                    </button>
+                `).join('');
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeHistory() {
+            document.getElementById('historyModal').classList.add('hidden');
+        }
+
+        function loadSpec(id) {
+            const history = getHistory();
+            const item = history.find(h => h.id === id);
+            if (item) {
+                currentSpec = item.spec;
+                renderSpec(item.spec);
+                closeHistory();
+            }
+        }
+
+        // Get Configuration
+        function getConfig() {
+            return {
+                framework: selectedFramework,
+                color: selectedColor,
+                css: document.getElementById('cssFramework').value,
+                language: document.getElementById('language').value,
+                backend: document.getElementById('backend').value,
+                productType: document.getElementById('productType').value,
+                detailLevel: document.getElementById('detailLevel').value,
+                auth: document.getElementById('optAuth').checked,
+                database: document.getElementById('optDatabase').checked,
+                payments: document.getElementById('optPayments').checked,
+                realtime: document.getElementById('optRealtime').checked,
+                ai: document.getElementById('optAI').checked,
+                analytics: document.getElementById('optAnalytics').checked,
+                integrations: selectedIntegrations
+            };
+        }
+
+        // Generate Spec
+        function generateSpec() {
+            const idea = document.getElementById('ideaInput').value.trim();
+            if (!idea) {
+                showToast('Please describe your idea first!');
+                return;
+            }
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultState').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+
+            // Auto-scroll to output panel
+            setTimeout(() => {
+                document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+
+            const progressBar = document.getElementById('progressBar');
+            const loadingStep = document.getElementById('loadingStep');
+            const steps = ['Analyzing idea...', 'Detecting features...', 'Generating specification...', 'Creating user stories...', 'Designing API...', 'Finalizing...'];
+            let progress = 0;
+            let stepIdx = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+                progressBar.style.width = progress + '%';
+                if (Math.random() > 0.6 && stepIdx < steps.length - 1) {
+                    stepIdx++;
+                    loadingStep.textContent = steps[stepIdx];
+                }
+            }, 200);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                progressBar.style.width = '100%';
+                loadingStep.textContent = 'Complete!';
+
+                const config = getConfig();
+                const spec = createSpec(idea, config);
+                currentSpec = spec;
+                saveHistory(spec);
+
+                setTimeout(() => {
+                    document.getElementById('loadingState').classList.add('hidden');
+                    renderSpec(spec);
+                }, 400);
+            }, 2200);
+        }
+
+        // Regenerate Spec
+        function regenerateSpec() {
+            generateSpec();
+        }
+
+        // Create Spec
+        function createSpec(idea, config) {
+            const kw = idea.toLowerCase();
+            const flags = {
+                hasUsers: /user|customer|people|client/i.test(kw),
+                hasPayment: /pay|buy|sell|subscription|checkout/i.test(kw),
+                hasMessaging: /message|chat|communicate/i.test(kw),
+                hasScheduling: /schedule|book|calendar|appointment/i.test(kw),
+                hasReviews: /review|rating|feedback/i.test(kw),
+                hasSearch: /search|filter|browse/i.test(kw),
+                hasSocial: /follow|friend|share|post/i.test(kw),
+                hasMedia: /photo|video|image|upload/i.test(kw)
+            };
+
+            const scores = {
+                feasibility: Math.min(95, 65 + Math.floor(Math.random() * 25)),
+                complexity: Math.min(95, 45 + Object.values(flags).filter(Boolean).length * 7),
+                marketFit: Math.min(95, 60 + Math.floor(Math.random() * 30))
+            };
+
+            const complexity = scores.complexity;
+            const timeline = complexity < 50 ? '2-4 weeks' : complexity < 70 ? '4-8 weeks' : '8-16 weeks';
+            const cost = complexity < 50 ? '$5K-10K' : complexity < 70 ? '$10K-25K' : '$25K-50K+';
+
+            const features = [];
+            if (config.auth) features.push({ name: 'User Authentication', priority: 'must-have', desc: 'Sign up, login, OAuth, password reset' });
+            features.push({ name: 'Dashboard', priority: 'must-have', desc: 'Central hub with key metrics and navigation' });
+            if (flags.hasPayment || config.payments) features.push({ name: 'Payments', priority: 'must-have', desc: 'Stripe integration, subscriptions, invoices' });
+            if (flags.hasMessaging || config.realtime) features.push({ name: 'Real-time Messaging', priority: 'must-have', desc: 'Instant chat with WebSocket' });
+            if (flags.hasScheduling) features.push({ name: 'Booking System', priority: 'must-have', desc: 'Calendar scheduling with availability' });
+            if (flags.hasSearch) features.push({ name: 'Advanced Search', priority: 'must-have', desc: 'Full-text search with filters' });
+            if (flags.hasReviews) features.push({ name: 'Reviews & Ratings', priority: 'must-have', desc: 'User reviews with star ratings' });
+            if (config.analytics) features.push({ name: 'Analytics', priority: 'nice-to-have', desc: 'Usage metrics and reports' });
+            if (config.ai) features.push({ name: 'AI Features', priority: 'nice-to-have', desc: 'ML-powered recommendations' });
+            if (flags.hasMedia) features.push({ name: 'Media Upload', priority: 'must-have', desc: 'Image/video upload and management' });
+
+            const userStories = [
+                { role: 'new user', action: 'create an account quickly', benefit: 'start using the platform' },
+                { role: 'user', action: 'view my dashboard', benefit: 'see relevant information at a glance' },
+                { role: 'user', action: 'update my profile settings', benefit: 'personalize my experience' }
+            ];
+            if (flags.hasPayment) userStories.push({ role: 'customer', action: 'complete checkout securely', benefit: 'my payment is protected' });
+            if (flags.hasMessaging) userStories.push({ role: 'user', action: 'send messages instantly', benefit: 'communicate in real-time' });
+            if (flags.hasSearch) userStories.push({ role: 'user', action: 'search and filter content', benefit: 'find what I need quickly' });
+            if (flags.hasScheduling) userStories.push({ role: 'user', action: 'book appointments easily', benefit: 'manage my schedule efficiently' });
+
+            const apiEndpoints = [
+                { method: 'POST', path: '/api/auth/register', desc: 'Create account' },
+                { method: 'POST', path: '/api/auth/login', desc: 'Authenticate user' },
+                { method: 'GET', path: '/api/users/me', desc: 'Get current user' },
+                { method: 'PUT', path: '/api/users/me', desc: 'Update profile' },
+                { method: 'GET', path: '/api/items', desc: 'List items' },
+                { method: 'POST', path: '/api/items', desc: 'Create item' },
+                { method: 'PUT', path: '/api/items/:id', desc: 'Update item' },
+                { method: 'DELETE', path: '/api/items/:id', desc: 'Delete item' }
+            ];
+            if (flags.hasPayment) {
+                apiEndpoints.push({ method: 'POST', path: '/api/payments/checkout', desc: 'Create checkout session' });
+                apiEndpoints.push({ method: 'GET', path: '/api/payments/history', desc: 'Get payment history' });
+            }
+            if (flags.hasMessaging) {
+                apiEndpoints.push({ method: 'GET', path: '/api/messages', desc: 'Get messages' });
+                apiEndpoints.push({ method: 'POST', path: '/api/messages', desc: 'Send message' });
+            }
+
+            const entities = [
+                { name: 'User', fields: ['id: UUID (PK)', 'email: String (unique)', 'name: String', 'avatar: String', 'role: Enum', 'createdAt: DateTime'] },
+                { name: 'Item', fields: ['id: UUID (PK)', 'title: String', 'description: Text', 'status: Enum', 'userId: FK -> User', 'createdAt: DateTime'] }
+            ];
+            if (flags.hasPayment) {
+                entities.push({ name: 'Transaction', fields: ['id: UUID (PK)', 'amount: Decimal', 'currency: String', 'status: Enum', 'userId: FK -> User', 'createdAt: DateTime'] });
+            }
+            if (flags.hasMessaging) {
+                entities.push({ name: 'Message', fields: ['id: UUID (PK)', 'content: Text', 'senderId: FK -> User', 'receiverId: FK -> User', 'createdAt: DateTime'] });
+            }
+            if (flags.hasReviews) {
+                entities.push({ name: 'Review', fields: ['id: UUID (PK)', 'rating: Integer', 'comment: Text', 'userId: FK -> User', 'itemId: FK -> Item', 'createdAt: DateTime'] });
+            }
+
+            const colors = colorPalettes[config.color];
+
+            const prompt = `You are an expert full-stack developer. Build a ${config.productType} with these specifications:
+
+## Product Description
+${idea}
+
+## Tech Stack
+- Frontend: ${frameworkNames[config.framework]}
+- Styling: ${config.css}
+- Language: ${config.language}
+- Backend: ${config.backend}
+${config.integrations.length ? `- Integrations: ${config.integrations.join(', ')}` : ''}
+
+## Color Palette
+- Primary: ${colors.primary}
+- Secondary: ${colors.secondary}
+- Accent: ${colors.accent}
+
+## Core Features
+${features.filter(f => f.priority === 'must-have').map((f, i) => `${i + 1}. ${f.name}: ${f.desc}`).join('\n')}
+
+## Requirements
+- Production-ready, clean code
+- Responsive design (mobile-first)
+- Accessible (WCAG 2.1)
+- Error handling and loading states
+- Modern UI with smooth animations
+
+Generate the complete implementation with all necessary files and components.`;
+
+            return {
+                summary: idea.substring(0, 100),
+                elevator: `A ${config.productType} built with ${frameworkNames[config.framework]} and ${config.css}. ${idea}`,
+                scores,
+                timeline,
+                cost,
+                features,
+                userStories,
+                apiEndpoints,
+                entities,
+                colors,
+                prompt,
+                config
+            };
+        }
+
+        // Render Spec
+        function renderSpec(spec) {
+            document.getElementById('resultState').classList.remove('hidden');
+
+            // Animate Scores
+            const circumference = 2 * Math.PI * 36;
+            setTimeout(() => {
+                document.getElementById('feasibilityScore').textContent = spec.scores.feasibility;
+                document.getElementById('feasibilityRing').style.strokeDashoffset = circumference - (spec.scores.feasibility / 100) * circumference;
+
+                document.getElementById('complexityScore').textContent = spec.scores.complexity;
+                document.getElementById('complexityRing').style.strokeDashoffset = circumference - (spec.scores.complexity / 100) * circumference;
+
+                document.getElementById('marketScore').textContent = spec.scores.marketFit;
+                document.getElementById('marketRing').style.strokeDashoffset = circumference - (spec.scores.marketFit / 100) * circumference;
+            }, 100);
+
+            document.getElementById('timeline').textContent = spec.timeline;
+            document.getElementById('cost').textContent = spec.cost;
+
+            // Spec Content
+            document.getElementById('specContent').innerHTML = `
+                <div class="bg-gray-50 rounded-xl p-4 mb-3">
+                    <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2">📋 Summary</h4>
+                    <p class="text-sm text-gray-600">${spec.elevator}</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 mb-3">
+                    <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2">🎨 Color Palette</h4>
+                    <div class="flex gap-3">
+                        ${Object.entries(spec.colors).map(([k, v]) => `
+                            <div class="text-center">
+                                <div class="w-12 h-12 rounded-xl shadow-sm" style="background:${v}"></div>
+                                <div class="text-xs text-gray-500 mt-1">${k}</div>
+                                <div class="text-xs text-gray-400">${v}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">⚡ Features</h4>
+                    <div class="space-y-2">
+                        ${spec.features.map(f => `
+                            <div class="flex items-start gap-2 p-3 bg-white rounded-lg border ${f.priority === 'must-have' ? 'border-[#10B981]/30' : 'border-[#F97316]/30'}">
+                                <span class="badge ${f.priority === 'must-have' ? 'badge-teal' : 'badge-yellow'} text-[10px]">${f.priority === 'must-have' ? 'MVP' : 'V2'}</span>
+                                <div>
+                                    <div class="text-sm font-semibold text-gray-800">${f.name}</div>
+                                    <div class="text-xs text-gray-500">${f.desc}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // User Stories
+            document.getElementById('storiesContent').innerHTML = spec.userStories.map(s => `
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-700">
+                        <span class="font-bold text-[#FF6B6B]">As a</span> ${s.role},
+                        <span class="font-bold text-[#FF6B6B]">I want to</span> ${s.action},
+                        <span class="font-bold text-[#FF6B6B]">so that</span> ${s.benefit}.
+                    </p>
+                </div>
+            `).join('');
+
+            // API
+            document.getElementById('apiContent').innerHTML = spec.apiEndpoints.map(e => `
+                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                    <span class="px-2 py-1 text-xs font-bold rounded ${e.method === 'GET' ? 'bg-[#10B981]/10 text-[#10B981]' :
+                    e.method === 'POST' ? 'bg-[#0EA5E9]/10 text-[#0EA5E9]' :
+                        e.method === 'PUT' ? 'bg-[#F97316]/10 text-[#F97316]' :
+                            'bg-[#EF4444]/10 text-[#EF4444]'
+                }">${e.method}</span>
+                    <span class="text-sm font-mono text-gray-700">${e.path}</span>
+                    <span class="text-xs text-gray-400 ml-auto">${e.desc}</span>
+                </div>
+            `).join('');
+
+            // Schema
+            document.getElementById('schemaContent').innerHTML = spec.entities.map(e => `
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <div class="font-mono font-bold text-[#9B5DE5] mb-2">${e.name}</div>
+                    <div class="space-y-1">
+                        ${e.fields.map(f => `<code class="block text-xs text-gray-600 font-mono bg-white px-2 py-1 rounded">${f}</code>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Prompt
+            document.getElementById('llmPrompt').textContent = spec.prompt;
+        }
+
+        // Export Functions
+        function copyFullSpec() {
+            if (!currentSpec) {
+                showToast('No spec to copy!');
+                return;
+            }
+            const text = `# Product Vision Specification
+
+## Summary
+${currentSpec.elevator}
+
+## Features
+${currentSpec.features.map(f => `- **${f.name}** (${f.priority}): ${f.desc}`).join('\n')}
+
+## User Stories
+${currentSpec.userStories.map(s => `- As a ${s.role}, I want to ${s.action}, so that ${s.benefit}`).join('\n')}
+
+## API Endpoints
+${currentSpec.apiEndpoints.map(e => `- ${e.method} ${e.path} - ${e.desc}`).join('\n')}
+
+## Database Schema
+${currentSpec.entities.map(e => `### ${e.name}\n${e.fields.map(f => `- ${f}`).join('\n')}`).join('\n\n')}
+
+## LLM Prompt
+
+\`\`\`
+${currentSpec.prompt}
+\`\`\``;
+            navigator.clipboard.writeText(text).then(() => showToast('Full spec copied!'));
+        }
+
+        function copyPrompt() {
+            if (!currentSpec) {
+                showToast('No prompt to copy!');
+                return;
+            }
+            navigator.clipboard.writeText(currentSpec.prompt).then(() => showToast('LLM prompt copied!'));
+        }
+
+        function exportJSON() {
+            if (!currentSpec) {
+                showToast('No spec to export!');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(currentSpec, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'product-vision-spec.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSON exported!');
+        }
+
+        function downloadMD() {
+            if (!currentSpec) {
+                showToast('No spec to download!');
+                return;
+            }
+            const text = `# Product Vision
+
+## Summary
+${currentSpec.elevator}
+
+## Features
+${currentSpec.features.map(f => `- **${f.name}**: ${f.desc}`).join('\n')}
+
+## LLM Prompt
+\`\`\`
+${currentSpec.prompt}
+\`\`\``;
+            const blob = new Blob([text], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'product-vision.md';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Markdown downloaded!');
+        }
+    </script>
+</body>
+
+</html>
